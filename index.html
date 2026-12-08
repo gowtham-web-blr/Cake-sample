@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cake Shop Sample</title>
+<meta name="description" content="Cake Shop Sample, Bengaluru. Fresh cakes, eggless on request. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single column, soft chocolate hero with a gold rule, then cream sections: cakes, how to order, add-ons, reviews, delivery + hours, address + contact. */
+:root {
+  color-scheme: light;
+  --bg: #fbf4e8;
+  --surface: #f3e6d0;
+  --fg: #3b2418;
+  --muted: #6f5443;
+  --line: #e3d0b4;
+  --hero-bg: #4a2c1d;
+  --hero-fg: #fbf1df;
+  --gold: #c9973b;
+  --gold-soft: #e6bd62;
+  --accent: #8a6112;
+  --wa-fg: #0e7a43;
+  --wa-line: #25d366;
+  --ig-fg: #b3235f;
+  --ig-line: #e0457b;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+img, svg { max-width: 100%; }
+.wrap { max-width: 640px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+.hero { background: var(--hero-bg); color: var(--hero-fg); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 3rem; }
+.hero .wrap { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.kicker { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-soft); font-weight: 700; margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem, 13vw, 4.6rem); line-height: 1; margin: 0; text-wrap: balance; }
+.rule { width: 56px; height: 3px; border-radius: 2px; background: var(--gold); }
+.tagline { font-size: 1.25rem; margin: 0; max-width: 28ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.05rem; text-decoration: none; padding: .95rem 1.4rem; border-radius: 999px; min-height: 52px; background: #fff; border: 2px solid; }
+.btn:hover { filter: brightness(.97); }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-wa { color: var(--wa-fg); border-color: var(--wa-line); }
+.btn-wa svg { fill: currentColor; }
+.btn-ig { color: var(--ig-fg); border-color: var(--ig-line); }
+.btn-ig svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+section { padding-block: 2.75rem; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; margin: 0 0 .25rem; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 1.5rem; }
+.icon { width: 100%; height: 100%; display: block; }
+
+/* Cakes */
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li { display: grid; grid-template-columns: 52px 1fr auto; column-gap: .9rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.menu li:first-child { border-top: 1px solid var(--line); }
+.menu .ico { grid-row: 1 / span 2; width: 52px; height: 52px; padding: 7px; border-radius: 14px; background: var(--surface); }
+.menu .name { grid-column: 2; grid-row: 1; font-weight: 700; min-width: 0; }
+.menu .desc { grid-column: 2; grid-row: 2; color: var(--muted); font-size: .95rem; min-width: 0; margin-top: .1rem; }
+.menu .price { grid-column: 3; grid-row: 1 / span 2; text-align: right; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu .price small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .78rem; color: var(--muted); }
+.note { margin: 1.25rem 0 0; padding: .85rem 1rem; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--surface); font-size: .95rem; }
+.note b { color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: 1.25rem; }
+.tile { min-width: 0; background: var(--surface); border-radius: 12px; padding: .8rem .4rem .7rem; text-align: center; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.tile .glyph { width: 40px; height: 40px; margin: 0 auto .35rem; }
+
+/* How to order */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 1rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 38px 1fr; column-gap: .9rem; }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 50%; background: var(--hero-bg); color: var(--gold-soft); font-family: var(--font-display); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.steps .t { font-weight: 700; min-width: 0; }
+.steps .d { color: var(--muted); font-size: .95rem; min-width: 0; }
+
+/* Add-ons */
+.addons { background: var(--surface); border-block: 1px solid var(--line); }
+.addon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.addon-list li { display: grid; grid-template-columns: 44px 1fr; column-gap: .9rem; align-items: center; }
+.addon-list .ico { width: 44px; height: 44px; padding: 6px; border-radius: 12px; background: var(--bg); color: var(--hero-bg); }
+.addon-list .t { font-weight: 700; }
+.addon-list .d { color: var(--muted); font-size: .92rem; }
+
+/* Reviews */
+.reviews { padding-block: 1.75rem; }
+.badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--hero-bg); color: var(--hero-fg); padding: .15rem .55rem; border-radius: 999px; }
+.reviews h2 { font-size: 1.4rem; }
+.reviews .sub { font-size: .85rem; margin-bottom: 1rem; }
+.review-list { display: flex; flex-direction: column; gap: .5rem; }
+.review { border-bottom: 1px solid var(--line); padding: 0 0 .6rem; margin: 0; }
+.review .top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .15rem; }
+.stars { --r: 5; font-size: .95rem; letter-spacing: .08em; line-height: 1.3; background: linear-gradient(90deg, var(--gold) calc(var(--r) * 20%), var(--line) calc(var(--r) * 20%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.review p { margin: 0; font-size: .88rem; line-height: 1.45; }
+.review cite { font-style: normal; color: var(--muted); font-size: .78rem; }
+
+/* Delivery and hours */
+.info { background: var(--surface); border-block: 1px solid var(--line); }
+.info p { margin: 0 0 1.25rem; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: .6rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.hours td { text-align: right; }
+.hours tr.today th, .hours tr.today td { color: var(--accent); font-weight: 700; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin: 1.75rem 0 .5rem; }
+.info h3:first-of-type { margin-top: 0; }
+
+/* Address and contact */
+address { font-style: normal; font-size: 1.1rem; margin-bottom: 1.5rem; }
+address a { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.maps-hint { display: block; color: var(--muted); font-size: .88rem; margin-top: .35rem; }
+.contact { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+.fine { color: var(--muted); font-size: .9rem; margin: 0; }
+
+footer { padding-block: 2rem calc(2rem + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .9rem; }
+.credit { margin-top: .4rem; font-size: .85rem; }
+.credit a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px); background: #000; color: #fff; font-size: .92rem; padding: .7rem 1rem; border-radius: 12px; z-index: 20; text-align: center; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Decorative icons (plain shapes, no photos). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-cake" viewBox="0 0 48 48">
+      <rect x="8" y="26" width="32" height="14" rx="3" fill="currentColor"/>
+      <path d="M8 26a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v4q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0z" fill="#fff" fill-opacity=".9"/>
+      <rect x="22.5" y="12" width="3" height="11" rx="1.5" fill="#c9973b"/>
+      <path d="M24 4c2.6 2.4 2.6 4.6 0 6-2.6-1.4-2.6-3.6 0-6z" fill="#e6bd62"/>
+    </symbol>
+    <symbol id="i-cupcake" viewBox="0 0 48 48">
+      <path d="M12 27h24l-3 15H15z" fill="currentColor"/>
+      <path d="M9 27c0-9 6-14 15-14s15 5 15 14z" fill="#fff" fill-opacity=".9" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="24" cy="10" r="3.5" fill="#c9973b"/>
+    </symbol>
+    <symbol id="i-tier" viewBox="0 0 48 48">
+      <rect x="8" y="30" width="32" height="12" rx="3" fill="currentColor"/>
+      <rect x="14" y="19" width="20" height="11" rx="3" fill="currentColor" fill-opacity=".72"/>
+      <rect x="19" y="9" width="10" height="10" rx="3" fill="currentColor" fill-opacity=".5"/>
+      <path d="M8 34q4 5 8 0q4 5 8 0q4 5 8 0q4 5 8 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="24" cy="6.5" r="2.6" fill="#c9973b"/>
+    </symbol>
+    <symbol id="i-candle" viewBox="0 0 48 48">
+      <rect x="20" y="18" width="8" height="24" rx="2" fill="currentColor"/>
+      <path d="M20 26l8 4M20 34l8 4" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+      <path d="M24 5c4 4 4 8 0 11-4-3-4-7 0-11z" fill="#e6bd62"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 48 48">
+      <path d="M8 12h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-8 7v-7H8a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="currentColor"/>
+      <path d="M24 29s-7-4.4-7-9.2a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 4.8-7 9.2-7 9.2z" fill="#e6bd62"/>
+    </symbol>
+    <symbol id="i-knife" viewBox="0 0 48 48">
+      <path d="M12 40L34 8c3-1 5 1 5 4L22 40z" fill="currentColor" fill-opacity=".55"/>
+      <rect x="11" y="36" width="12" height="7" rx="3" transform="rotate(-30 17 39.5)" fill="currentColor"/>
+      <path d="M32 24l6 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M26 33l6 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Fresh cakes · Bengaluru</p>
+    <h1>Cake Shop Sample</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tagline">Baked fresh for every celebration.</p>
+    <div class="actions">
+      <a class="btn btn-wa" href="https://wa.me/917349441808?text=Hi%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.85Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.33-2.91c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.28Z"/></svg>
+        Order on WhatsApp
+      </a>
+      <a class="btn btn-ig" href="https://ig.me/m/layerly_web_design" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+        Message on Instagram
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Our cakes</h2>
+      <p class="sub">All prices in rupees.</p>
+      <ul class="menu">
+        <li>
+          <span class="ico" style="color:#5a3220"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span>
+          <span class="name">Chocolate truffle</span><span class="price">₹550<small>500 g</small></span>
+          <span class="desc">Rich chocolate sponge with silky ganache.</span>
+        </li>
+        <li>
+          <span class="ico" style="color:#3b1d1d"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span>
+          <span class="name">Black forest</span><span class="price">₹500<small>500 g</small></span>
+          <span class="desc">Cocoa sponge, whipped cream and cherries.</span>
+        </li>
+        <li>
+          <span class="ico" style="color:#a3262f"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span>
+          <span class="name">Red velvet</span><span class="price">₹650<small>500 g</small></span>
+          <span class="desc">Soft red layers with cream cheese frosting.</span>
+        </li>
+        <li>
+          <span class="ico" style="color:#d08f2c"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span>
+          <span class="name">Butterscotch</span><span class="price">₹500<small>500 g</small></span>
+          <span class="desc">Caramel cream with crunchy butterscotch bits.</span>
+        </li>
+        <li>
+          <span class="ico" style="color:#6b3a52"><svg class="icon" aria-hidden="true"><use href="#i-tier"/></svg></span>
+          <span class="name">Custom theme cake</span><span class="price">from ₹1,200<small>per kg</small></span>
+          <span class="desc">Photo-free design. Colours, toppers and theme made with you.</span>
+        </li>
+      </ul>
+      <p class="note"><b>Eggless is available.</b> Just tell us when you order.</p>
+
+      <div class="tiles" aria-hidden="true">
+        <div class="tile"><svg class="glyph" style="color:#5a3220"><use href="#i-cake"/></svg>Birthdays</div>
+        <div class="tile"><svg class="glyph" style="color:#a3262f"><use href="#i-cupcake"/></svg>Anniversaries</div>
+        <div class="tile"><svg class="glyph" style="color:#6b3a52"><use href="#i-tier"/></svg>Custom themes</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="how">
+    <div class="wrap">
+      <h2>How to order</h2>
+      <p class="sub">Four simple steps, all on WhatsApp.</p>
+      <ol class="steps">
+        <li><span class="t">Choose a flavour</span><span class="d">Pick from the cakes above, or ask for a custom theme.</span></li>
+        <li><span class="t">Share the size and date</span><span class="d">Tell us the weight you need and when you want the cake.</span></li>
+        <li><span class="t">Pay by UPI</span><span class="d">We send the amount and you pay by UPI to confirm.</span></li>
+        <li><span class="t">Pick up or get it delivered</span><span class="d">Collect it from the shop or have it delivered.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Add-ons</h2>
+      <p class="sub">Add these when you order on WhatsApp.</p>
+      <ul class="addon-list">
+        <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-candle"/></svg></span><span><span class="t">Candles</span><br><span class="d">Plain or number candles for the big day.</span></span></li>
+        <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span><span><span class="t">A message on the cake</span><br><span class="d">A name or a short wish piped on top.</span></span></li>
+        <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-knife"/></svg></span><span><span class="t">Knife set</span><br><span class="d">A cake knife and server, ready to cut.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reviews" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2>What customers say</h2>
+      <p class="sub"><span class="badge">Sample text</span> &nbsp;These reviews are examples only. Replace them with real customer reviews.</p>
+      <div class="review-list">
+        <figure class="review">
+          <div class="top"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars">★★★★★</span><cite>Sample text</cite></div>
+          <p>Soft, not too sweet, and ready exactly on time. The red velvet was a hit at the party.</p>
+        </figure>
+        <figure class="review">
+          <div class="top"><span class="stars" style="--r:4.5" role="img" aria-label="4.5 out of 5 stars">★★★★★</span><cite>Sample text</cite></div>
+          <p>Ordering on WhatsApp was easy. The eggless truffle tasted just as rich.</p>
+        </figure>
+        <figure class="review">
+          <div class="top"><span class="stars" style="--r:4" role="img" aria-label="4 out of 5 stars">★★★★★</span><cite>Sample text</cite></div>
+          <p>Lovely butterscotch cake. Delivery took a little longer on a busy evening.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2>Delivery and hours</h2>
+      <h3>Delivery area</h3>
+      <p>We deliver within Bengaluru. The delivery charge depends on distance, and we confirm it on WhatsApp before you pay. Pick-up from the shop is also available.</p>
+      <h3>Opening hours</h3>
+      <table class="hours">
+        <caption class="sub" style="text-align:left;caption-side:top;margin-bottom:.4rem">Indian Standard Time.</caption>
+        <tbody>
+          <tr data-d="1"><th scope="row">Monday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="2"><th scope="row">Tuesday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="3"><th scope="row">Wednesday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="4"><th scope="row">Thursday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="5"><th scope="row">Friday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="6"><th scope="row">Saturday</th><td>9:00 am – 9:00 pm</td></tr>
+          <tr data-d="0"><th scope="row">Sunday</th><td>10:00 am – 8:00 pm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Find us</h2>
+      <p class="sub">Order ahead for birthdays and weddings. Same-day cakes depend on what is ready.</p>
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Cake%20Shop%20Sample%2C%20Bengaluru%2C%20Karnataka" target="_blank" rel="noopener">
+          Cake Shop Sample<br>
+          Sample address, Bengaluru, Karnataka
+        </a>
+        <span class="maps-hint">Tap the address to open Google Maps.</span>
+      </address>
+      <div class="contact">
+        <div class="actions">
+          <a class="btn btn-wa" href="https://wa.me/917349441808?text=Hi%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.85Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.33-2.91c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7 1.56.67 2.17.73 2.95.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.28Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-ig" href="https://ig.me/m/layerly_web_design" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+            Message on Instagram
+          </a>
+        </div>
+        <p class="fine">Ask about flavours, sizes, eggless cakes or custom themes.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<footer>
+  <div class="wrap">
+    <div>© Cake Shop Sample, Bengaluru</div>
+    <div class="credit">Sample website design by Layerly, message us on WhatsApp <a href="https://wa.me/917349441808" target="_blank" rel="noopener">7349441808</a></div>
+  </div>
+</footer>
+
+<script>
+  // Highlight today's row using India time.
+  try {
+    var day = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })).getDay();
+    var row = document.querySelector('.hours tr[data-d="' + day + '"]');
+    if (row) row.classList.add("today");
+  } catch (e) {}
+
+  // Instagram cannot prefill a DM, so copy the message and tell the visitor to paste it.
+  (function () {
+    var MSG = "Hi, I'd like to order a cake.", toast = document.getElementById("toast"), timer;
+    function show(t) { toast.textContent = t; toast.hidden = false; clearTimeout(timer); timer = setTimeout(function () { toast.hidden = true; }, 6000); }
+    Array.prototype.forEach.call(document.querySelectorAll(".btn-ig"), function (a) {
+      a.addEventListener("click", function () {
+        try {
+          navigator.clipboard.writeText(MSG).then(
+            function () { show("Message copied. Paste it in the Instagram chat and send."); },
+            function () { show("In the chat, type: " + MSG); }
+          );
+        } catch (e) { show("In the chat, type: " + MSG); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
